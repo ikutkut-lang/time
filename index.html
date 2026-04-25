@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحدي عباقرة فصل المخاليط - نسخة المحترفين</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #050b18;
+            --card-bg: rgba(15, 23, 42, 0.8);
+            --accent-cyan: #22d3ee;
+            --accent-purple: #a855f7;
+            --accent-red: #ef4444;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--primary-bg);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(34, 211, 238, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 20%);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .neon-text {
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.5), 0 0 20px rgba(34, 211, 238, 0.3);
+        }
+
+        .mixture-gradient {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .group-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .group-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            transform: translateX(-100%);
+            transition: 0.5s;
+        }
+
+        .group-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .group-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(34, 211, 238, 0.4);
+            box-shadow: 0 10px 25px -5px rgba(34, 211, 238, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0891b2 0%, #4f46e5 100%);
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+        }
+
+        .timer-unit {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(34, 211, 238, 0.2);
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -20px;
+            background: rgba(34, 211, 238, 0.2);
+            border-radius: 50%;
+            animation: rise 10s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+
+        .violation-flash {
+            animation: flash-red 0.5s ease-in-out;
+        }
+
+        @keyframes flash-red {
+            0%, 100% { background-color: transparent; }
+            50% { background-color: rgba(239, 68, 68, 0.2); }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div id="bubbles-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <div id="app" class="relative z-10 max-w-6xl mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <div class="inline-block p-2 px-6 bg-cyan-500/10 rounded-full border border-cyan-500/20 text-cyan-400 text-sm font-bold mb-4 tracking-widest uppercase">
+                نظام الرقابة المختبري - فصل المخاليط
+            </div>
+            <h1 class="text-5xl md:text-6xl font-black mb-4">
+                <span class="mixture-gradient">تحدي فصل المخاليط</span>
+            </h1>
+            <p class="text-slate-400 max-w-2xl mx-auto text-lg leading-relaxed">
+                انجز المهام العلمية بدقة، وتجنب المخالفات لتتصدر لوحة العباقرة.
+            </p>
+        </header>
+
+        <!-- Setup Screen -->
+        <div id="setup-screen" class="glass-panel p-8 rounded-3xl max-w-3xl mx-auto">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="p-3 bg-cyan-500/20 rounded-2xl">
+                    <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold">إعداد لوحة التحدي</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="space-y-2">
+                    <label class="text-sm font-semibold text-slate-400 mr-1">عدد الفرق</label>
+                    <input type="number" id="group-count" value="4" min="1" max="12" 
+                        class="w-full bg-slate-800/50 border border-slate-700 rounded-xl p-4 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 transition-all">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-semibold text-slate-400 mr-1">نقاط الإنجاز</label>
+                    <input type="number" id="points-per-puzzle" value="20" 
+                        class="w-full bg-slate-800/50 border border-slate-700 rounded-xl p-4 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 transition-all">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-semibold text-slate-400 mr-1">وقت التحدي (د)</label>
+                    <input type="number" id="timer-minutes" value="25" 
+                        class="w-full bg-slate-800/50 border border-slate-700 rounded-xl p-4 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 transition-all">
+                </div>
+            </div>
+            
+            <button onclick="startChallenge()" class="btn-primary w-full mt-10 text-white font-black py-5 rounded-2xl transition-all text-xl hover:scale-[1.02] active:scale-[0.98]">
+                تفعيل البروتوكول وبدء التحدي
+            </button>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="hidden space-y-10">
+            <!-- Timer & Summary Bar -->
+            <div class="glass-panel p-6 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-8 border-b-4 border-cyan-500/30">
+                <div class="flex items-center gap-6">
+                    <div id="timer-display" class="text-6xl font-black font-mono text-cyan-400 neon-text flex gap-1">
+                        <span class="timer-unit" id="timer-mins">25</span>
+                        <span class="self-center">:</span>
+                        <span class="timer-unit" id="timer-secs">00</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <button onclick="toggleTimer()" id="timer-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-2 rounded-xl font-bold transition-all">تشغيل</button>
+                        <button onclick="resetTimer()" class="text-slate-500 hover:text-red-400 text-xs font-bold uppercase transition-all">تصفير</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-8 text-center md:text-right border-r border-slate-700 pr-8 hidden md:flex">
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase font-bold mb-1">قيمة الإنجاز</p>
+                        <p id="points-display" class="text-2xl font-bold text-cyan-400">20</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase font-bold mb-1">قيمة المخالفة</p>
+                        <p class="text-2xl font-bold text-red-500">-10</p>
+                    </div>
+                    <button onclick="showSetup()" class="p-3 bg-slate-800 rounded-full hover:bg-slate-700 transition-all">
+                        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scoreboard Grid -->
+            <div id="scoreboard" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Dynamically generated cards -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration Modal -->
+    <div id="overlay" class="fixed inset-0 bg-slate-950/90 hidden items-center justify-center z-50 backdrop-blur-md">
+        <div class="glass-panel p-12 rounded-[40px] max-w-lg w-full text-center border-2 border-cyan-500/50 relative overflow-hidden">
+            <div class="relative z-10">
+                <div class="text-8xl mb-6 inline-block animate-bounce">🏆</div>
+                <h2 class="text-4xl font-black mb-2 text-white">اكتمال التجربة!</h2>
+                <div class="h-1 w-24 bg-cyan-500 mx-auto mb-6 rounded-full"></div>
+                <p id="winner-text" class="text-2xl text-cyan-300 font-bold mb-8"></p>
+                <button onclick="closeOverlay()" class="btn-primary w-full py-4 rounded-2xl font-black text-white hover:scale-105 transition-all">العودة للوحة</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let timerSeconds = 0;
+        let timerInterval = null;
+        let isTimerRunning = false;
+        let groups = [];
+        let pointsPerPuzzle = 20;
+        const violationPenalty = 10; // Fixed penalty for violation
+
+        function createBubbles() {
+            const container = document.getElementById('bubbles-container');
+            for(let i = 0; i < 15; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 60 + 20 + 'px';
+                bubble.style.width = size;
+                bubble.style.height = size;
+                bubble.style.left = Math.random() * 100 + 'vw';
+                bubble.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                bubble.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(bubble);
+            }
+        }
+        createBubbles();
+
+        function startChallenge() {
+            const count = parseInt(document.getElementById('group-count').value);
+            pointsPerPuzzle = parseInt(document.getElementById('points-per-puzzle').value);
+            const mins = parseInt(document.getElementById('timer-minutes').value);
+            
+            timerSeconds = mins * 60;
+            updateTimerDisplay();
+            
+            groups = [];
+            const groupNames = ["مجموعة الترشيح", "مجموعة التقطير", "مجموعة التبخير", "مجموعة المغناطيس", "مجموعة الترويق", "مجموعة القمع", "مجموعة الكروماتوجرافيا", "مجموعة المحاليل", "مجموعة المذيبات", "مجموعة الرواسب", "مجموعة الغربلة", "مجموعة الفرز"];
+
+            for(let i = 0; i < count; i++) {
+                groups.push({
+                    id: i + 1,
+                    name: groupNames[i] || `المجموعة ${i + 1}`,
+                    score: 0,
+                    violations: 0
+                });
+            }
+
+            document.getElementById('points-display').innerText = pointsPerPuzzle;
+            renderScoreboard();
+            
+            document.getElementById('setup-screen').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+        }
+
+        function showSetup() {
+            if(confirm('سيتم تصفير جميع النتائج والمخالفات، هل أنت متأكد؟')) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                document.getElementById('timer-btn').innerText = 'تشغيل';
+                document.getElementById('setup-screen').classList.remove('hidden');
+                document.getElementById('dashboard').classList.add('hidden');
+            }
+        }
+
+        function renderScoreboard() {
+            const container = document.getElementById('scoreboard');
+            container.innerHTML = '';
+            
+            const sortedGroups = [...groups].sort((a, b) => b.score - a.score);
+
+            groups.forEach(group => {
+                const card = document.createElement('div');
+                const rank = sortedGroups.findIndex(g => g.id === group.id) + 1;
+                const rankBadge = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '';
+
+                card.id = `card-${group.id}`;
+                card.className = 'glass-panel group-card p-6 rounded-[2rem] text-center border-b-2 border-slate-800';
+                card.innerHTML = `
+                    <div class="mb-2 text-xs font-bold text-cyan-500 uppercase tracking-tighter flex items-center justify-center gap-1">
+                        <span>${rankBadge} المركز ${rank}</span>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-2 truncate px-2">${group.name}</h3>
+                    
+                    <div class="flex justify-center gap-1 mb-4">
+                        ${Array(group.violations).fill('<span class="w-2 h-2 bg-red-600 rounded-full animate-pulse"></span>').join('')}
+                    </div>
+
+                    <div class="relative inline-block mb-6">
+                        <div class="text-6xl font-black text-white drop-shadow-[0_0_10px_rgba(34,211,238,0.3)]">${group.score}</div>
+                        <div class="text-[10px] text-slate-500 font-bold uppercase mt-1 tracking-widest">إجمالي النقاط</div>
+                    </div>
+
+                    <div class="flex flex-col gap-3 mt-2">
+                        <button onclick="adjustScore(${group.id}, ${pointsPerPuzzle})" 
+                            class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-black py-3 rounded-xl transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2">
+                            <span>✅ سجل إنجاز</span>
+                        </button>
+                        <button onclick="recordViolation(${group.id})" 
+                            class="w-full bg-red-950/40 hover:bg-red-600 text-red-500 hover:text-white font-bold py-3 rounded-xl border border-red-900/50 transition-all active:scale-95 flex items-center justify-center gap-2">
+                            <span>⚠️ سجل مخالفة</span>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function adjustScore(id, amount) {
+            const group = groups.find(g => g.id === id);
+            if(group) {
+                group.score = Math.max(0, group.score + amount);
+                renderScoreboard();
+            }
+        }
+
+        function recordViolation(id) {
+            const group = groups.find(g => g.id === id);
+            if(group) {
+                group.score = Math.max(0, group.score - violationPenalty);
+                group.violations++;
+                
+                // Add visual feedback
+                const card = document.getElementById(`card-${id}`);
+                card.classList.add('violation-flash');
+                setTimeout(() => card.classList.remove('violation-flash'), 500);
+                
+                renderScoreboard();
+            }
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60);
+            const secs = timerSeconds % 60;
+            document.getElementById('timer-mins').innerText = mins.toString().padStart(2, '0');
+            document.getElementById('timer-secs').innerText = secs.toString().padStart(2, '0');
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-btn');
+            if(isTimerRunning) {
+                clearInterval(timerInterval);
+                btn.innerText = 'استئناف';
+                btn.className = 'bg-blue-600 hover:bg-blue-500 text-white px-8 py-2 rounded-xl font-bold transition-all';
+            } else {
+                timerInterval = setInterval(() => {
+                    if(timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                        if(timerSeconds <= 30) {
+                            document.getElementById('timer-display').classList.add('text-red-500');
+                        }
+                    } else {
+                        endChallenge();
+                    }
+                }, 1000);
+                btn.innerText = 'إيقاف مؤقت';
+                btn.className = 'bg-red-600 hover:bg-red-500 text-white px-8 py-2 rounded-xl font-bold transition-all';
+            }
+            isTimerRunning = !isTimerRunning;
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            document.getElementById('timer-btn').innerText = 'تشغيل';
+            document.getElementById('timer-btn').className = 'bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-2 rounded-xl font-bold transition-all';
+            const mins = parseInt(document.getElementById('timer-minutes').value);
+            timerSeconds = mins * 60;
+            document.getElementById('timer-display').classList.remove('text-red-500');
+            updateTimerDisplay();
+        }
+
+        function endChallenge() {
+            clearInterval(timerInterval);
+            const sorted = [...groups].sort((a, b) => b.score - a.score);
+            const winner = sorted[0];
+            
+            if (winner && winner.score > 0) {
+                document.getElementById('winner-text').innerHTML = `الفريق المتصدر: <span class="text-white">${winner.name}</span><br><span class="text-sm mt-2 block">رصيد النقاط: ${winner.score} | المخالفات: ${winner.violations}</span>`;
+            } else {
+                document.getElementById('winner-text').innerText = 'انتهى الوقت! نأمل أن تكون المخاليط قد فُصلت بنجاح.';
+            }
+            
+            document.getElementById('overlay').classList.remove('hidden');
+            document.getElementById('overlay').classList.add('flex');
+        }
+
+        function closeOverlay() {
+            document.getElementById('overlay').classList.add('hidden');
+            document.getElementById('overlay').classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
